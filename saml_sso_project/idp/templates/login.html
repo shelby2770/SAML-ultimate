@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content%}
+
+<h2>Identity Provider Login</h2>
+
+{% if form.errors %}
+<div class="error">
+  <strong>Login failed:</strong>
+  {{ form.errors }}
+</div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  <div style="margin-bottom: 20px">
+    <label
+      for="{{ form.username.id_for_label }}"
+      style="display: block; margin-bottom: 5px"
+      >Username:</label
+    >
+    {{ form.username }}
+  </div>
+
+  <div style="margin-bottom: 20px">
+    <label
+      for="{{ form.password.id_for_label }}"
+      style="display: block; margin-bottom: 5px"
+      >Password:</label
+    >
+    {{ form.password }}
+  </div>
+
+  <div style="margin-bottom: 20px">
+    <input
+      type="submit"
+      value="Login"
+      style="
+        background-color: #27ae60;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      "
+    />
+  </div>
+
+  {% if next %}
+  <input type="hidden" name="next" value="{{ next }}" />
+  {% endif %}
+</form>
+
+<div
+  style="
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e8f4fd;
+    border-radius: 5px;
+  "
+>
+  <h4>Demo Credentials</h4>
+  <p>For testing purposes, you can use:</p>
+  <ul>
+    <li><strong>Username:</strong> admin</li>
+    <li><strong>Password:</strong> admin123</li>
+  </ul>
+  <p>
+    <em>Note: Create this user by running the setup commands in README.md</em>
+  </p>
+</div>
+
+<div style="margin-top: 20px; text-align: center">
+  <a href="{% url 'home' %}" style="color: #3498db">← Back to Home</a>
+</div>
+{% endblock %}

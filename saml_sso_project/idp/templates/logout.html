@@ -1,0 +1,28 @@
+{% extends 'base.html' %} {% block title %}Logout{% endblock %} {% block content
+%}
+<h2>Logged Out Successfully</h2>
+
+<div class="success">
+  <p>You have been successfully logged out from the Identity Provider.</p>
+  <p>All connected Service Provider sessions have been terminated.</p>
+</div>
+
+<div style="margin-top: 30px">
+  <h3>What happened?</h3>
+  <ul>
+    <li>Your IdP session has been terminated</li>
+    <li>Single Logout (SLO) has been initiated</li>
+    <li>All connected Service Providers have been notified</li>
+    <li>You are now logged out from all applications</li>
+  </ul>
+</div>
+
+<div class="nav">
+  <a href="{% url 'login' %}">Login Again</a>
+  <a href="{% url 'home' %}">Home</a>
+</div>
+
+<div style="margin-top: 30px; text-align: center; color: #7f8c8d">
+  <p>Thank you for using our SAML SSO system!</p>
+</div>
+{% endblock %}

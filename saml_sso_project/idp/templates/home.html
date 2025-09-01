@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}
+Home
+{% endblock %} 
+{% block content%}
+<h2>Welcome to SAML Identity Provider</h2>
+
+{% if user.is_authenticated %}
+<div class="user-info">
+  <h3>Logged in as: {{ user.username }}</h3>
+  <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+  <p>
+    <strong>Full Name:</strong> {{ user.get_full_name|default:"Not provided" }}
+  </p>
+  <p><strong>Staff Status:</strong> {{ user.is_staff|yesno:"Yes,No" }}</p>
+  <p><strong>Last Login:</strong> {{ user.last_login|default:"Never" }}</p>
+</div>
+
+<div class="nav">
+  <a href="{% url 'logout' %}">Logout</a>
+  <a href="/admin/">Admin Panel</a>
+</div>
+
+<div style="margin-top: 30px">
+  <h3>SAML Information</h3>
+  <p>This Identity Provider provides authentication for:</p>
+  <ul>
+    <li>
+      <strong>Service Provider 1:</strong>
+      <a href="http://localhost:8001" target="_blank">http://localhost:8001</a>
+    </li>
+    <li>
+      <strong>Service Provider 2:</strong>
+      <a href="http://localhost:8002" target="_blank">http://localhost:8002</a>
+    </li>
+  </ul>
+  <p>
+    <strong>IdP Metadata:</strong>
+    <a href="/idp/metadata/" target="_blank">View Metadata</a>
+  </p>
+</div>
+{% else %}
+<div class="nav">
+  <a href="{% url 'login' %}">Login</a>
+</div>
+
+<p>Please log in to access the Identity Provider services.</p>
+
+<div style="margin-top: 30px">
+  <h3>About This IdP</h3>
+  <p>This is a demonstration SAML 2.0 Identity Provider built with Django.</p>
+  <p>It provides centralized authentication for multiple Service Providers.</p>
+
+  <h4>Features:</h4>
+  <ul>
+    <li>Single Sign-On (SSO)</li>
+    <li>Single Logout (SLO)</li>
+    <li>SAML 2.0 compliant</li>
+    <li>Support for multiple Service Providers</li>
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

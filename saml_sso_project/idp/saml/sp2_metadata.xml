@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" 
+                     xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+                     entityID="http://localhost:8002/saml2/metadata/">
+  <md:SPSSODescriptor AuthnRequestsSigned="false" WantAssertionsSigned="true" 
+                      protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo>
+        <ds:X509Data>
+          <ds:X509Certificate>MIIDUzCCAjugAwIBAgIUOTEwhjx9o6+tlQ4jF0RAvhDo2W0wDQYJKoZIhvcNAQELBQAwOTEWMBQGA1UEAwwNc3AyLXNhbWwtZGVtbzESMBAGA1UECgwJU0FNTCBEZW1vMQswCQYDVQQGEwJVUzAeFw0yNTA4MzAxNDE1MzZaFw0yNjA4MzAxNDE1MzZaMDkxFjAUBgNVBAMMDXNwMi1zYW1sLWRlbW8xEjAQBgNVBAoMCVNBTUwgRGVtbzELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC2xol8iKt2B1sVUGt05cwGUUDcO0L8i5GFX+unrdzIcqN+WPct/7FsQoa2uFR1Z0CqtbNTaboC6bgGEJ52f0T7w9lq3Eae2tDFN872K+k55doxubNHAv9glLBJstQeHZO6ERAbnsXBixhUsUUyzWr3A5rLwWkNnQ5J91H23pdckvbyOf7iXmLuzGm4HdISN4Ck5KcePNAJdlnd1DQZhfI5b44GWstXNjEkcI31mzDiPY4KzMyDdDkrnhkEtgssVgtmz+GRRcsGW/LX/17B/AfjHSQPRAszoqQt3KoQaRlEvgZpCvGGPI50GX8IeoukFG6xIdGnnvZep3ikHKIrMh3XAgMBAAGjUzBRMB0GA1UdDgQWBBTE07di2ugnPR49B/nOSvRiCM9W2DAfBgNVHSMEGDAWgBTE07di2ugnPR49B/nOSvRiCM9W2DAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQA/DJ3Kefc0zmxMLfMwwuhu4a0Tms1l3L2B7Efh5U5lelrH7bF3nafNOeT5GPVRg7Sz6wTgdGcuLCu1OvDYTG0RkOTg4OEv59qwf2fpS7vRLwnH4+mBeBlIInnH3PtQlENc4i5TNvl5hnQ/wVqT6zA0mgqD57Mf7mSRxIaDFu97zzYJfQXPaUdXp5BEzBH2dOykjDwbjhJg5XYWEU2RZpkeZiynDB/DfCBpgcd3lwaN10AldtIsyIPAsXXc6NS9EF7NpncsxmYDDzDif1yk1YDo8AVuFIn2g+BqIRqgEfEoZU+8pAD4ZWgKPKT+ssiDj33qupDLpzV3ecw/1QRL/Z8I</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" 
+                            Location="http://localhost:8002/saml2/sls/" />
+    <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" 
+                            Location="http://localhost:8002/saml2/sls/" />
+    <md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat>
+    <md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" 
+                                 Location="http://localhost:8002/saml2/acs/" 
+                                 index="1" />
+    <md:AttributeConsumingService index="1">
+      <md:ServiceName xml:lang="en">SP2 SAML Service Provider</md:ServiceName>
+      <md:ServiceDescription xml:lang="en">SP2 SAML Service Provider</md:ServiceDescription>
+      <md:RequestedAttribute Name="uid" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri" isRequired="true" />
+      <md:RequestedAttribute Name="eduPersonAffiliation" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri" isRequired="false" />
+    </md:AttributeConsumingService>
+  </md:SPSSODescriptor>
+</md:EntityDescriptor>

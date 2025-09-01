@@ -1,0 +1,96 @@
+{% extends 'base.html' %} {% block title %}Home{% endblock %} {% block content
+%}
+<h2>Welcome to Service Provider 2</h2>
+
+{% if user.is_authenticated %}
+<div class="success">
+  <h3>🚀 You're automatically logged in via SAML SSO!</h3>
+</div>
+
+<div class="user-info">
+  <h3>User Information</h3>
+  <p><strong>Username:</strong> {{ user.username }}</p>
+  <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+  <p>
+    <strong>First Name:</strong> {{ user.first_name|default:"Not provided" }}
+  </p>
+  <p><strong>Last Name:</strong> {{ user.last_name|default:"Not provided" }}</p>
+  <p><strong>Authentication Method:</strong> SAML 2.0 SSO</p>
+  <p><strong>Last Login:</strong> {{ user.last_login }}</p>
+</div>
+
+<div class="nav">
+  <a href="/saml2/logout/">Logout (SLO)</a>
+  <a href="http://localhost:8001" target="_blank">Visit SP1</a>
+  <a href="http://localhost:8000" target="_blank">Visit IdP</a>
+</div>
+
+<div style="margin-top: 30px">
+  <h3>SP2 Application Features</h3>
+  <p>
+    This is Service Provider 2, demonstrating the same SAML SSO capabilities:
+  </p>
+  <ul>
+    <li>
+      <strong>Seamless SSO:</strong> If you're logged into SP1 or IdP, you're
+      automatically logged in here
+    </li>
+    <li>
+      <strong>Shared Sessions:</strong> One login grants access to all connected
+      applications
+    </li>
+    <li>
+      <strong>Centralized Logout:</strong> Logout from here affects all
+      applications
+    </li>
+    <li>
+      <strong>Identical User Experience:</strong> Same user data across all SPs
+    </li>
+  </ul>
+
+  <h4>Test Single Logout:</h4>
+  <ol>
+    <li>Click "Logout (SLO)" below</li>
+    <li>Try to access SP1 - you'll need to login again</li>
+    <li>Check the IdP - you'll be logged out there too</li>
+  </ol>
+</div>
+
+<div
+  style="
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #f0f9ff;
+    border-radius: 5px;
+  "
+>
+  <h4>SAML Session Info</h4>
+  <p>
+    <strong>SP Metadata:</strong>
+    <a href="/saml2/metadata/" target="_blank">View Metadata</a>
+  </p>
+  <p><strong>Entity ID:</strong> http://localhost:8002/saml2/metadata/</p>
+  <p><strong>IdP Entity ID:</strong> http://localhost:8000/idp/metadata/</p>
+</div>
+
+<div
+  style="
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #fff3cd;
+    border-radius: 5px;
+  "
+>
+  <h4>💡 SSO Demo Tip</h4>
+  <p>
+    Open multiple tabs with SP1, SP2, and IdP. Notice how logging into one
+    automatically logs you into all others, and logging out from any one logs
+    you out from all!
+  </p>
+</div>
+{% else %}
+<p>You are not authenticated. Please log in to access this application.</p>
+<div class="nav">
+  <a href="/saml2/login/">Login via SAML SSO</a>
+</div>
+{% endif %} {% endblock %}
